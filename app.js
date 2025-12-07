@@ -42,7 +42,7 @@ async function fetchStations() {
 
     try {
         // 確保 API URL 包含您的金鑰和需要的參數
-        const url = `${API_URL}limit=1000&api_key=${API_KEY}&sort=SiteName&format=json`;
+        const url = `${API_URL}limit=1000&api_key=${API_KEY}&sort=sitename&format=json`;
         // const url = `https://data.moenv.gov.tw/api/v2/aqx_p_432?api_key=4df3446d-bc3d-4d93-810e-7f2958474c6d&format=json`;
 
         const response = await fetch(url);
@@ -156,11 +156,11 @@ stationSelect.addEventListener('change', (event) => {
     }
 
     // 找到選定站點的資料
-    const stationData = records.find(r => r.SiteName === selectedStation);
+    const stationData = records.find(r => r.sitename === selectedStation);
 
     if (stationData) {
-        const aqi = parseInt(stationData.AQI) || '--';
-        const pm25 = parseFloat(stationData['PM2.5']) || parseFloat(stationData.PM25_AVG) || '--';
+        const aqi = parseInt(stationData.aqi) || '--';
+        const pm25 = parseFloat(stationData['pm2.5']) || parseFloat(stationData.PM25_AVG) || '--';
 
         updateUI(aqi, pm25);
     } else {
