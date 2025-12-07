@@ -43,6 +43,7 @@ async function fetchStations() {
     try {
         // 確保 API URL 包含您的金鑰和需要的參數
         const url = `${API_URL}limit=1000&api_key=${API_KEY}&sort=SiteName&format=json`;
+        // const url = `https://data.moenv.gov.tw/api/v2/aqx_p_432?api_key=4df3446d-bc3d-4d93-810e-7f2958474c6d&format=json`;
 
         const response = await fetch(url);
 
@@ -65,11 +66,11 @@ async function fetchStations() {
         // 用 Set 確保站點名稱不重複
         const stationNames = new Set();
         records.forEach(record => {
-            if (record.SiteName && !stationNames.has(record.SiteName)) { // 確保 SiteName 存在
-                stationNames.add(record.SiteName);
+            if (record.sitename && !stationNames.has(record.sitename)) { // 確保 SiteName 存在
+                stationNames.add(record.sitename);
                 const option = document.createElement('option');
-                option.value = record.SiteName;
-                option.textContent = record.SiteName;
+                option.value = record.sitename;
+                option.textContent = record.sitename;
                 stationSelect.appendChild(option);
             }
         });
