@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>空氣品質監測 PWA</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.3/css/bulma.min.css">
+    <link rel="manifest" href="manifest.json">
+    <style>
+        /* 自定義樣式 */
+        .aqi-card {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .aqi-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* 響應式字體大小調整 (Bulma 預設是響應式的，這裡僅作微調範例) */
+        @media screen and (max-width: 768px) {
+            .title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="hero is-info is-small">
+        <div class="hero-body">
+            <p class="title">
+                🌏 空氣品質監測站
+            </p>
+            <p class="subtitle">
+                即時 PM2.5 & AQI 數據
+            </p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="columns is-centered">
+                <div class="column is-one-third">
+                    <div class="field">
+                        <label class="label">選擇監測站點</label>
+                        <div class="control">
+                            <div class="select is-fullwidth">
+                                <select id="station-select">
+                                    <option value="">請選擇站點...</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="loading" class="has-text-centered is-hidden">
+                <button class="button is-loading is-large is-primary">載入中</button>
+            </div>
+
+            <div id="aqi-result" class="columns is-multiline is-centered mt-5 is-hidden">
+                <div class="column is-one-quarter-desktop is-half-tablet is-full-mobile">
+                    <div class="card aqi-card has-background-primary has-text-white">
+                        <div class="card-content has-text-centered">
+                            <p class="title is-2 has-text-white" id="aqi-value">--</p>
+                            <p class="subtitle is-6 has-text-white">AQI 指數</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-one-quarter-desktop is-half-tablet is-full-mobile">
+                    <div class="card aqi-card has-background-warning has-text-dark">
+                        <div class="card-content has-text-centered">
+                            <p class="title is-2" id="pm25-value">--</p>
+                            <p class="subtitle is-6">PM2.5 (μg/m³)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="health-advice" class="box mt-6 is-hidden">
+                <h3 class="title is-5">🧡 健康建議</h3>
+                <p id="advice-text">根據當前空氣品質，請注意...</p>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
