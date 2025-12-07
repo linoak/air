@@ -18,16 +18,7 @@
             transform: translateY(-5px);
         }
 
-        /* 響應式字體大小調整 (Bulma 預設是響應式的，這裡僅作微調範例) */
-        @media screen and (max-width: 768px) {
-            .title {
-                font-size: 1.5rem;
-            }
-        }
-    </style>
-    <style>
-        /* ... 保持原樣式 ... */
-        /* 自定義 Orange 顏色用於 AQI 101~150 */
+        /* ⭐ 修正 1: 自定義 Orange 顏色用於 AQI 101~150 (Bulma 預設沒有) ⭐ */
         .has-background-orange {
             background-color: #ff9900 !important;
         }
@@ -35,8 +26,14 @@
         .has-text-orange {
             color: #ff9900 !important;
         }
-    </style>
 
+        /* 響應式字體大小調整 */
+        @media screen and (max-width: 768px) {
+            .title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -60,8 +57,8 @@
                         <label class="label">選擇監測站點</label>
                         <div class="control">
                             <div class="select is-fullwidth">
-                                <select id="station-select">
-                                    <option value="">請選擇站點...</option>
+                                <select id="station-select" disabled>
+                                    <option value="">正在載入站點...</option>
                                 </select>
                             </div>
                         </div>
@@ -75,7 +72,7 @@
 
             <div id="aqi-result" class="columns is-multiline is-centered mt-5 is-hidden">
                 <div class="column is-one-quarter-desktop is-half-tablet is-full-mobile">
-                    <div class="card aqi-card has-background-primary has-text-white">
+                    <div class="card aqi-card has-background-grey-lighter has-text-dark">
                         <div class="card-content has-text-centered">
                             <p class="title is-2 has-text-white" id="aqi-value">--</p>
                             <p class="subtitle is-6 has-text-white">AQI 指數</p>
@@ -83,7 +80,7 @@
                     </div>
                 </div>
                 <div class="column is-one-quarter-desktop is-half-tablet is-full-mobile">
-                    <div class="card aqi-card has-background-warning has-text-dark">
+                    <div class="card aqi-card has-background-grey-lighter has-text-dark">
                         <div class="card-content has-text-centered">
                             <p class="title is-2" id="pm25-value">--</p>
                             <p class="subtitle is-6">PM2.5 (μg/m³)</p>
@@ -94,7 +91,7 @@
 
             <div id="health-advice" class="box mt-6 is-hidden">
                 <h3 class="title is-5">🧡 健康建議</h3>
-                <p id="advice-text">根據當前空氣品質，請注意...</p>
+                <p id="advice-text">選擇一個站點來查看即時健康建議。</p>
             </div>
 
         </div>
